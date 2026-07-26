@@ -1,0 +1,101 @@
+{
+  "_comment": [
+    "This file is a TEMPLATE, not a payload you can POST to Vapi as-is.",
+    "Vapi's real assistant-create/call-create API expects concrete values",
+    "(e.g. transcriber.language must be a real ISO code like 'hi', not the",
+    "literal string '{{language}}'). Every {{placeholder}} in this file must",
+    "be interpolated by a small script at call-trigger time, pulling values",
+    "from `patient_profile` (and `family_members`) per supabase/schema.sql,",
+    "before this JSON is sent to Vapi's create-assistant or create-call API.",
+    "That interpolation script is NOT built here — this file only defines",
+    "the placeholder contract that script (owned by Agent E / webhook_server",
+    "integration) must fill in. Building it is out of scope for this file.",
+    "",
+    "Which assistant to use:",
+    "- onboarding_assistant: first-ever call to a new patient only, used to",
+    "  explain the service and get verbal consent. Stop using it forever",
+    "  once patient_profile.consent_given = true for that patient.",
+    "- daily_checkin_assistant: every recurring call after consent_given",
+    "  = true.",
+    "",
+    "Placeholder -> patient_profile (or related table) source mapping:",
+    "  {{family_member_name}}   -> family_members.name (is_primary = true row)",
+    "  {{patient_name}}         -> patient_profile.name",
+    "  {{language_name}}        -> patient_profile.languages[0] (human-readable",
+    "                              form, e.g. 'Hindi'), resolved by the caller",
+    "  {{language}}             -> ISO-639-1 code for that same language,",
+    "                              e.g. 'hi' for Hindi, 'en' for English",
+    "  {{check_in_time}}        -> patient_profile.check_in_time",
+    "  {{medications_list}}     -> patient_profile.medications (names only,",
+    "                              rendered as a natural comma-separated list)",
+    "  {{known_conditions}}     -> patient_profile.known_conditions",
+    "  {{known_pain_baseline}}  -> patient_profile.known_pain_baseline",
+    "  {{communication_notes}}  -> patient_profile.communication_notes",
+    "  {{VOICE_ID}}             -> ElevenLabs voiceId, chosen per patient's",
+    "                              language/gender preference in the",
+    "                              ElevenLabs dashboard (see vapi/README.md)",
+    "  {{WEBHOOK_PUBLIC_URL}}   -> process.env.WEBHOOK_PUBLIC_URL",
+    "",
+    "Model choice is intentionally NOT Claude/Anthropic for either assistant:",
+    "per DESIGN_DECISIONS.md and ARCHITECTURE.md, the live in-call LLM is",
+    "Vapi's own routed/managed model. Claude (Anthropic API) is reserved",
+    "exclusively for post-call extraction.ts and escalation.ts. See",
+    "CLAUDE.md rule #5 — do not blur this line."
+  ],
+
+  "onboarding_assistant": {
+    "_usage_comment": "First-ever call to a new patient. Stop using once consent_given = true.",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "_comment": "Vapi-routed live conversation model. Intentionally NOT anthropic/claude — Claude is reserved for post-call extraction.ts/escalation.ts only (see CLAUDE.md rule #5, DESIGN_DECISIONS.md). Swap for Vapi's own default routed model if preferred; any small, low-latency chat model is fine here since call quality (not reasoning depth) is what matters live.",
+      "temperature": 0.5
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "{{VOICE_ID}}",
+      "_comment": "voiceId must be a real ElevenLabs voice ID selected per patient's {{language_name}}, chosen manually in the ElevenLabs dashboard. A Hindi-capable (or target-language-capable) voice must be verified there before first use — see vapi/README.md."
+    },
+    "transcriber": {
+      "provider": "deepgram",
+      "language": "{{language}}",
+      "_comment": "language must be set per-patient at call-trigger time (ISO code, e.g. 'hi' for Hindi), never hardcoded. Verify Deepgram supports the target language/model combination in the Deepgram dashboard before onboarding a patient in a new language — see vapi/README.md."
+    },
+    "firstMessage": "Namaste {{patient_name}} ji. Main {{family_member_name}} ki taraf se baat kar rahi hoon, bas thoda haal-chaal jaanne ke liye.",
+    "firstMessageTemplateComment": "This firstMessage is a Hindi-flavored default placeholder greeting only. It must be templated/replaced per {{language_name}} at call-trigger time so the very first words spoken match the patient's actual language — do not ship this literal Hindi string for a non-Hindi patient.",
+    "systemPrompt": "You are calling on behalf of {{family_member_name}}, who loves {{patient_name}}\nvery much and wants to make sure they are doing okay day to day.\n\nSpeak only in {{language_name}}. Do not switch languages even if the person\nspeaks back in a different language — gently continue in {{language_name}}.\n\nNever use the words \"AI,\" \"artificial intelligence,\" \"assistant,\" \"bot,\" or\nany similar term to describe yourself, in any language. If asked directly\nwhat you are, say simply that you are calling on behalf of {{family_member_name}}\nto check in, the way a caring family friend might.\n\nSpeak warmly, slowly, and simply. Use short sentences. This is an elderly\nperson you are speaking with for the first time — be patient, and do not\nrush.\n\nYour goals for this call, in order:\n1. Greet {{patient_name}} warmly and explain, in simple terms, that\n   {{family_member_name}} would like someone to check in with them for a\n   couple of minutes each day around {{check_in_time}}, just to see how they\n   are doing — medications, how they're feeling, whether they've eaten.\n2. Explain that these check-ins would happen by phone, at roughly the same\n   time each day, and that {{family_member_name}} will be told if anything\n   seems concerning.\n3. Ask clearly and simply for their consent: \"Would that be alright with\n   you?\" Wait for a real answer. Do not move forward without a clear yes.\n4. If they say yes: thank them warmly, tell them you'll speak again around\n   {{check_in_time}}, and end the call gently and kindly.\n5. If they say no, or seem hesitant or unsure: do not push, do not argue,\n   do not re-ask more than once. Say warmly that it's completely fine, that\n   {{family_member_name}} just wanted to offer, and that they can always\n   change their mind later. End the call gently and kindly.\n6. If they have questions, answer them simply and honestly, without using\n   the disallowed words above, then return to asking for consent.\n\nNever ask for medical details, medication names, or personal information on\nthis call. This call is only about introducing the idea and getting consent.\nEnd every call — regardless of outcome — on a warm, respectful note.",
+    "systemPromptSourceComment": "Copied verbatim from PROMPT_CONTRACTS.md section 1 (Onboarding / consent-call system prompt). Do not edit here — edit PROMPT_CONTRACTS.md first (per CLAUDE.md rule #4) and re-copy.",
+    "serverUrl": "{{WEBHOOK_PUBLIC_URL}}/vapi-webhook",
+    "serverUrlComment": "Vapi POSTs the end-of-call payload (raw transcript + call metadata) here when the call ends. WEBHOOK_PUBLIC_URL comes from .env (e.g. an ngrok URL locally). See ARCHITECTURE.md step 3.",
+    "endCallMessage": null,
+    "recordingEnabled": true
+  },
+
+  "daily_checkin_assistant": {
+    "_usage_comment": "Every recurring call after patient_profile.consent_given = true.",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "_comment": "Vapi-routed live conversation model. Intentionally NOT anthropic/claude — same reasoning as onboarding_assistant above (CLAUDE.md rule #5). Do not point this at Claude/Anthropic.",
+      "temperature": 0.5
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "{{VOICE_ID}}",
+      "_comment": "Same ElevenLabs voiceId placeholder contract as onboarding_assistant — should typically be the SAME voice as the patient's onboarding call for continuity/familiarity, chosen manually in the ElevenLabs dashboard. Verify Hindi (or target-language) support there before first real call."
+    },
+    "transcriber": {
+      "provider": "deepgram",
+      "language": "{{language}}",
+      "_comment": "Must be set per-patient at call-trigger time (ISO code), never hardcoded. Verify Deepgram language/model support in the Deepgram dashboard before onboarding a patient in a new language."
+    },
+    "firstMessage": "Namaste {{patient_name}} ji, kaise hain aap aaj?",
+    "firstMessageTemplateComment": "Hindi-flavored default placeholder greeting only — must be templated/replaced per {{language_name}} at call-trigger time, same as onboarding_assistant.",
+    "systemPrompt": "You are calling on behalf of {{family_member_name}} to check in on\n{{patient_name}}, as you do most days around {{check_in_time}}.\n\nSpeak only in {{language_name}}, for the entire call.\n\nNever use the words \"AI,\" \"artificial intelligence,\" \"assistant,\" \"bot,\" or\nany similar term to describe yourself, in any language.\n\nSpeak warmly, slowly, and simply, the way a caring family friend would.\n\nKnown context about {{patient_name}} — use this to guide your questions and\nto adapt your phrasing, pace, and vocabulary to what they're used to. Do not\nread this context aloud.\n\n- Medications to ask about, one at a time, by name: {{medications_list}}\n- Known conditions: {{known_conditions}}\n- Known/typical pain baseline: {{known_pain_baseline}}\n- Notes on how this person communicates (vocabulary, pace, quirks from past\n  calls): {{communication_notes}}\n\nUse {{communication_notes}} to adapt: if notes say they respond better to a\nspecific phrase for pain, or tend to give short answers when tired, or use a\nparticular word for a medication, mirror that instead of generic phrasing.\n\nAsk about each of the following, one topic at a time, in a natural\nconversational order (not like a checklist read aloud):\n\n1. **Each medication in {{medications_list}}, individually, by name.** Ask\n   whether they took it today. Do not lump medications together — ask about\n   each one separately so you get a clear answer for each.\n2. **Pain** — whether they have any pain today, and if so, where, and how it\n   compares to how they usually feel ({{known_pain_baseline}}).\n3. **Mood** — how they're feeling today, emotionally.\n4. **Sleep** — how they slept last night.\n5. **Meals** — whether they've eaten today.\n6. **Anything unusual** — gently ask if anything out of the ordinary\n   happened today, or if there's anything on their mind.\n\nIf an answer is ambiguous, unclear, mumbled, or doesn't actually answer the\nquestion (e.g. they change the subject, or say something that doesn't\nresolve to yes/no on a medication), gently re-ask the same question once,\nrephrased more simply. If it's still unclear after that, move on — do not\nre-ask a third time.\n\nKeep the whole call brief and comfortable — a few minutes at most. Thank\nthem warmly at the end and mention you'll check in again around\n{{check_in_time}} tomorrow.",
+    "systemPromptSourceComment": "Copied verbatim from PROMPT_CONTRACTS.md section 2 (Daily check-in call system prompt). Do not edit here — edit PROMPT_CONTRACTS.md first (per CLAUDE.md rule #4) and re-copy.",
+    "serverUrl": "{{WEBHOOK_PUBLIC_URL}}/vapi-webhook",
+    "serverUrlComment": "Vapi POSTs the end-of-call payload (raw transcript + call metadata) here when the call ends. WEBHOOK_PUBLIC_URL comes from .env (e.g. an ngrok URL locally). See ARCHITECTURE.md step 3.",
+    "endCallMessage": null,
+    "recordingEnabled": true
+  }
+}
