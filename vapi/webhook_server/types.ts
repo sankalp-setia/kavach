@@ -35,6 +35,7 @@ export interface PatientProfile {
   phone_number?: string;
   communication_notes: string;
   communication_notes_updated_at?: string;
+  voice_id?: string; // ElevenLabs voiceId, chosen manually per patient (see vapi/README.md)
 }
 
 // ---------------------------------------------------------------------

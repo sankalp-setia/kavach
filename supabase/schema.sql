@@ -23,6 +23,7 @@ create table if not exists patient_profile (
   phone_number text,
   communication_notes text,
   communication_notes_updated_at timestamptz,
+  voice_id text,  -- ElevenLabs voiceId, chosen manually per patient (see vapi/README.md)
   created_at timestamptz default now()
 );
 

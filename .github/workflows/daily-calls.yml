@@ -1,0 +1,34 @@
+name: Scheduled daily check-in calls
+
+# Runs hourly; run_scheduled_calls.ts checks each consented patient's
+# check_in_time and only triggers a call in the hour that matches, so this
+# effectively places one call per patient per configured check_in_time.
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  run-scheduled-calls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install webhook_server dependencies
+        working-directory: vapi/webhook_server
+        run: npm ci
+
+      - name: Run scheduled calls
+        working-directory: vapi/webhook_server
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPI_API_KEY: ${{ secrets.VAPI_API_KEY }}
+          VAPI_PHONE_NUMBER_ID: ${{ secrets.VAPI_PHONE_NUMBER_ID }}
+          WEBHOOK_PUBLIC_URL: ${{ secrets.WEBHOOK_PUBLIC_URL }}
+          DEFAULT_VOICE_ID: ${{ secrets.DEFAULT_VOICE_ID }}
+        run: npx tsx run_scheduled_calls.ts

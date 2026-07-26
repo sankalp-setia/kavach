@@ -125,7 +125,7 @@ def reseed_patient(base_url: str, service_key: str) -> None:
         "consent_given": True,
         "check_in_time": "18:00",
         "check_in_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-        "phone_number": "+919800000001",
+        "phone_number": "+919928634454",
         "communication_notes": (
             'Kamla Devi calls her usual knee pain "ghutna dard" — this is her normal '
             "baseline (chronic, mild) and does not need to be treated as new each "
@@ -149,7 +149,7 @@ def reseed_patient(base_url: str, service_key: str) -> None:
         "id": DEMO_FAMILY_MEMBER_ID,
         "patient_id": DEMO_PATIENT_ID,
         "name": "Rohan Sharma",
-        "phone": "+919800000002",
+        "phone": "+919928634454",
         "email": "rohan.sharma@example.com",
         "is_primary": True,
     }
