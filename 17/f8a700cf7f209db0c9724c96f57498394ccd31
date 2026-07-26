@@ -1,0 +1,19 @@
+.gitignore
+  s_ceef8ea662b429::t_040b4634b796e5 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "17f8a700cf7f209db0c9724c96f57498394ccd31",
+  "prompts": {},
+  "sessions": {
+    "s_ceef8ea662b429": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8151d062-8167-4f03-83b3-4db0c0a6025b",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
