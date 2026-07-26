@@ -1,0 +1,37 @@
+vapi/webhook_server/run_scheduled_calls.ts
+  s_ceef8ea662b429::t_16324fb54b9b01 212-219
+  s_ceef8ea662b429::t_223708f60f03a8 123-124
+  s_ceef8ea662b429::t_2f28042f24f556 176
+  s_ceef8ea662b429::t_90447c292af458 125-137
+  s_ceef8ea662b429::t_7b8a52980007e9 99-107
+PROMPT_CONTRACTS.md
+  s_ceef8ea662b429::t_7b779a4335fe56 104-114,118-119
+vapi/webhook_server/package.json
+  s_ceef8ea662b429::t_a0633aa7f03876 10
+.github/workflows/daily-calls.yml
+  s_ceef8ea662b429::t_f5ff998a81b10d 1-34
+vapi/webhook_server/types.ts
+  s_ceef8ea662b429::t_48a2c852e96d5a 38
+supabase/schema.sql
+  s_ceef8ea662b429::t_549b58fcd71547 26
+vapi/assistant_config.json
+  s_ceef8ea662b429::t_e7ca6af1409555 94
+.env.example
+  s_ceef8ea662b429::t_19af1e7d03b5a4 40-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "6e634bb9d127aca157e0384d6853aed85b3f03c1",
+  "prompts": {},
+  "sessions": {
+    "s_ceef8ea662b429": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8151d062-8167-4f03-83b3-4db0c0a6025b",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
