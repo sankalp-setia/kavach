@@ -1,0 +1,19 @@
+HANDOFF.md
+  s_ceef8ea662b429::t_4dd0fa52708a85 1,4-6,11-135,139-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "901a0def4a81c22851218b3cccbe059c7b31517e",
+  "prompts": {},
+  "sessions": {
+    "s_ceef8ea662b429": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8151d062-8167-4f03-83b3-4db0c0a6025b",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
