@@ -23,7 +23,7 @@ insert into patient_profile (
   communication_notes_updated_at
 ) values (
   '11111111-1111-1111-1111-111111111111',
-  'Kamla Devi',
+  'Bimla',
   78,
   array['hi'],
   array['diabetes', 'hypertension', 'arthritis in knees'],
@@ -53,8 +53,8 @@ insert into patient_profile (
   true,
   '18:00',
   array['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-  '+919928634454',
-  'Kamla Devi calls her usual knee pain "ghutna dard" — this is her normal '
+  '+919783335338',
+  'Bimla calls her usual knee pain "ghutna dard" — this is her normal '
   || 'baseline (chronic, mild) and does not need to be treated as new each '
   || 'call. She tends to say "theek hoon" (I''m fine) reflexively, even when '
   || 'gently probed further, so a single "theek hoon" should not be taken as '
