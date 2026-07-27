@@ -1,0 +1,19 @@
+.gitignore
+  s_2e90ef95c1a14d::t_ca2669896e9421 9-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "d7ce1d17ee39d2efbf047a64daeaaf48052f3ebe",
+  "prompts": {},
+  "sessions": {
+    "s_2e90ef95c1a14d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "c55e1551-043c-49ba-aa94-c54452632ce2",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
