@@ -1,0 +1,25 @@
+vapi/webhook_server/railway.json
+  s_2e90ef95c1a14d::t_d4c8bdad50dc5c 1-13
+vapi/webhook_server/package.json
+  s_2e90ef95c1a14d::t_297c12e3542983 5-7
+  s_2e90ef95c1a14d::t_c6f098f62ea046 12-13
+  s_2e90ef95c1a14d::t_31592b8fb823ec 24
+vapi/webhook_server/.nvmrc
+  s_2e90ef95c1a14d::t_c7ec65e02b0bf4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "2e0eed7a7d154b75be821e8bdc5cf0114669dccc",
+  "prompts": {},
+  "sessions": {
+    "s_2e90ef95c1a14d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "c55e1551-043c-49ba-aa94-c54452632ce2",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
