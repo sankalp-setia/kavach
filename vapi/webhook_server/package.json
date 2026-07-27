@@ -2,11 +2,15 @@
   "name": "kavach-webhook-server",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "description": "Vapi end-of-call webhook receiver: extraction -> escalation -> Supabase write -> notify",
   "main": "index.ts",
   "scripts": {
     "dev": "tsx watch --env-file=../../.env index.ts",
-    "start": "tsx --env-file=../../.env index.ts",
+    "start": "tsx index.ts",
+    "start:local": "tsx --env-file=../../.env index.ts",
     "run-scheduled-calls": "tsx --env-file=../../.env run_scheduled_calls.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit"
@@ -17,13 +21,13 @@
     "@langchain/google-genai": "^0.1.4",
     "@supabase/supabase-js": "^2.45.4",
     "express": "^4.21.1",
+    "tsx": "^4.19.2",
     "twilio": "^5.3.5",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.9.0",
-    "tsx": "^4.19.2",
     "typescript": "^5.6.3"
   }
 }
