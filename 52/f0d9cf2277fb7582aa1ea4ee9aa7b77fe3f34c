@@ -1,0 +1,21 @@
+supabase/seed.sql
+  s_2e90ef95c1a14d::t_311776144bdc71 56
+  s_2e90ef95c1a14d::t_b23cc1e8931b64 57
+  s_2e90ef95c1a14d::t_3b3ea847557858 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "52f0d9cf2277fb7582aa1ea4ee9aa7b77fe3f34c",
+  "prompts": {},
+  "sessions": {
+    "s_2e90ef95c1a14d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "c55e1551-043c-49ba-aa94-c54452632ce2",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
