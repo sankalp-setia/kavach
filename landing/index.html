@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kavach — Daily wellness shield for your elderly parents</title>
+  <meta name="description" content="An AI voice agent that calls your elderly parent every day, checks on their health, and alerts you when something needs attention.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #1a1a2e;
+      background: #fefefe;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #e85d04;
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: #e85d04;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #d45203; }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: #e85d04; }
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: #e85d04;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .hero-cta:hover { background: #d45203; transform: translateY(-2px); }
+
+    /* Features */
+    .features {
+      padding: 60px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    .feature-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* How it works */
+    .how {
+      padding: 80px 0;
+      text-align: center;
+    }
+    .how h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+    .step {
+      padding: 24px 16px;
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: #e85d04;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+    .step h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Problem section */
+    .problem {
+      padding: 60px 0;
+      background: #1a1a2e;
+      color: white;
+      border-radius: 24px;
+      margin: 0 24px;
+      padding: 60px 48px;
+      text-align: center;
+    }
+    .problem h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .problem p {
+      color: #bbb;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .problem .stat {
+      display: inline-block;
+      color: #e85d04;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0 32px;
+      text-align: center;
+      color: #888;
+      font-size: 0.85rem;
+    }
+    footer a { color: #e85d04; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 50px 0 40px; }
+      .problem { margin: 0 12px; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="/" class="logo">kavach</a>
+      <a href="https://kavach-assistant.lovable.app" class="nav-cta">Get Started</a>
+    </nav>
+
+    <section class="hero">
+      <h1>Your family's daily<br><span>wellness shield</span></h1>
+      <p>An AI voice agent that calls your elderly parent every day, checks on their health, and alerts you only when something needs attention.</p>
+      <a href="https://kavach-assistant.lovable.app" class="hero-cta">Try Kavach Free →</a>
+    </section>
+
+    <section class="features">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📞</div>
+          <h3>Daily Check-in Calls</h3>
+          <p>A gentle, natural conversation in their own language — about medications, pain, mood, sleep, and meals. Not a robocall. A conversation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Smart Escalation</h3>
+          <p>Deterministic safety rules + AI reasoning decide when to alert you — and when not to bother you. No alert fatigue, no missed emergencies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Live Dashboard</h3>
+          <p>See every call's structured summary, track health patterns over time, and acknowledge alerts — all updating in real time.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="problem">
+    <h2>The problem we're solving</h2>
+    <p>
+      <span class="stat">140 million</span> Indians are over 60. Most live alone or with an aging spouse.
+      Their children — often in different cities — worry constantly but can only call once a day at best.
+      Missed medications, unreported falls, and silent emergencies go unnoticed until it's too late.
+    </p>
+  </section>
+
+  <div class="container">
+    <section class="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Schedule</h4>
+          <p>Set a daily call time that works for your parent</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Call</h4>
+          <p>Kavach calls and has a warm check-in conversation</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Extract</h4>
+          <p>AI structures the conversation into health signals</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Alert</h4>
+          <p>You get notified only when something actually needs attention</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Kavach Health</p>
+  </footer>
+</body>
+</html>
