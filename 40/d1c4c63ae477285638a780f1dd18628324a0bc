@@ -1,0 +1,24 @@
+landing/.gitignore
+  s_2e90ef95c1a14d::t_068b6071d94156 1
+landing/vercel.json
+  ai_agent 1-5
+landing/index.html
+  s_2e90ef95c1a14d::t_5326868326856e 1-86,97-98,101-102,104,106-107,109,111-201,203-207,209-269,271-273
+  s_2e90ef95c1a14d::t_aa7e4c851d3491 87-96,99-100,103,105,108,110,202,208,270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "40d1c4c63ae477285638a780f1dd18628324a0bc",
+  "prompts": {},
+  "sessions": {
+    "s_2e90ef95c1a14d": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "c55e1551-043c-49ba-aa94-c54452632ce2",
+        "model": "gpt-5.3-codex"
+      },
+      "human_author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
