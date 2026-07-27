@@ -6,3 +6,8 @@ dist/
 .DS_Store
 __pycache__/
 *.pyc
+
+# One-off scripts with hardcoded keys (local use only)
+scripts/cleanup.py
+scripts/cleanup_old_data.sh
+scripts/update_phone.py
