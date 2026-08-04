@@ -1,0 +1,14 @@
+.github/workflows/daily-calls.yml
+  h_ea5e71c97619be 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "b261fc6b99c4520885d2cffe8b4742a1bb27eec4",
+  "prompts": {},
+  "humans": {
+    "h_ea5e71c97619be": {
+      "author": "sankalp <setiasankalp@gmail.com>"
+    }
+  }
+}
