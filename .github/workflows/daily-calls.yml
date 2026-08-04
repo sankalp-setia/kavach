@@ -4,8 +4,8 @@ name: Scheduled daily check-in calls
 # check_in_time and only triggers a call in the hour that matches, so this
 # effectively places one call per patient per configured check_in_time.
 on:
-  schedule:
-    - cron: "5 * * * *"
+  # schedule:
+  #   - cron: "0 * * * *"
   workflow_dispatch: {}
 
 jobs:
